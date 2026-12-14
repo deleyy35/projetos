@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechStore Global — Arquitetura Web Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cabecalho">
+    <div class="barra-topo">
+      <div class="badge-status" id="status-api">
+        <span class="indicador-ponto"></span>
+        <span id="status-texto">Sincronizando câmbio...</span>
+      </div>
+
+      <div class="controles-globais">
+        <label class="toggle-iof" title="Adiciona 4,38% de IOF nas conversões internacionais">
+          <input type="checkbox" id="check-iof">
+          <span>Incluir IOF (4,38%)</span>
+        </label>
+
+        <select id="seletor-moeda-base" aria-label="Moeda de exibição nos cards">
+          <option value="BRL">Exibir em BRL (R$)</option>
+          <option value="USD">Exibir em USD (US$)</option>
+          <option value="EUR">Exibir em EUR (€)</option>
+          <option value="GBP">Exibir em GBP (£)</option>
+        </select>
+      </div>
+    </div>
+
+    <h1>Vitrine Global Tech</h1>
+    <p>Passe o cursor (ou toque no celular) para comparar moedas. <strong>Clique/toque duplo</strong> para copiar.</p>
+  </header>
+
+  <main class="vitrine">
+    <article class="card">
+      <div class="card-topo">
+        <span class="categoria">Periféricos</span>
+        <h2>Teclado Mecânico Keychron K2</h2>
+        <p>Switches táteis silenciosos, estrutura em alumínio anodizado e conexão multi-dispositivo.</p>
+      </div>
+      <div class="card-rodape">
+        <span class="label-preco">À vista · Câmbio comercial</span>
+        <!-- Nossa tag HTML personalizada -->
+        <preco-global valor="649.90"></preco-global>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-topo">
+        <span class="categoria">Monitores</span>
+        <h2>Monitor Ultrawide 29" IPS</h2>
+        <p>Resolução Full HD (2560x1080), 100Hz, HDR10 e cobertura de 99% do espectro sRGB.</p>
+      </div>
+      <div class="card-rodape">
+        <span class="label-preco">À vista · Câmbio comercial</span>
+        <preco-global valor="1389.00"></preco-global>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-topo">
+        <span class="categoria">Áudio</span>
+        <h2>Headset Studio Pro Wireless</h2>
+        <p>Cancelamento ativo de ruído híbrido, drivers de 40mm e autonomia de até 60 horas.</p>
+      </div>
+      <div class="card-rodape">
+        <span class="label-preco">À vista · Câmbio comercial</span>
+        <preco-global valor="890.50"></preco-global>
+      </div>
+    </article>
+  </main>
+
+  <!-- Backdrop para celular -->
+  <div id="backdrop-mobile" class="backdrop-mobile"></div>
+
+  <!-- Tooltip (Desktop) / Bottom Sheet (Mobile) -->
+  <aside id="tooltip" class="tooltip-moedas" role="tooltip" aria-hidden="true"></aside>
+
+  <!-- Notificação Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
